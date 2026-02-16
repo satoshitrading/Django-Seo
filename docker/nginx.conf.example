@@ -1,0 +1,37 @@
+# Nginx example: reverse proxy to Gunicorn; static/media via CDN or local.
+# Use with: upstream app { server 127.0.0.1:8000; }
+
+upstream app {
+    server 127.0.0.1:8000;
+}
+
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 4M;
+
+    # Let Django see correct Host and protocol (for redirects and SITE_URL)
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    location / {
+        proxy_pass http://app;
+        proxy_redirect off;
+        proxy_read_timeout 60s;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+
+    # Optional: serve static locally if not using CDN
+    location /static/ {
+        alias /var/www/static/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Gzip
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript;
+    gzip_min_length 1000;
+}

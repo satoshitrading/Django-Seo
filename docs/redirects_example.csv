@@ -1,0 +1,3 @@
+old_path,new_path,status_code
+/old-page/,/new-page/,301
+/legacy/,/plumbing/new-york/,301

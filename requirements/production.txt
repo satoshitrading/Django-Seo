@@ -1,0 +1,4 @@
+-r base.txt
+gunicorn>=21.0
+redis>=5.0
+django-redis>=5.4

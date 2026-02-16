@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article>
+    <h1>{{ page.service.name }} in {{ page.location.name }}</h1>
+    {% if page.override_content %}
+        <div class="content">{{ page.override_content|linebreaks }}</div>
+    {% else %}
+        <p>{{ page.service.description|default:"Content for this page can be added in the admin." }}</p>
+    {% endif %}
+</article>
+{% if related_pages %}
+<nav aria-label="Related pages">
+    <h2>Related pages</h2>
+    <ul>
+        {% for p in related_pages %}
+        <li><a href="{{ p.get_canonical_path }}">{{ p.service.name }} in {{ p.location.name }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
